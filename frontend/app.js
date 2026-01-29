@@ -1,4 +1,4 @@
-const API_BASE_URL = ""; // Leave empty - backend serves frontend statically
+const API_BASE_URL = "https://cc-demo-app-hihd.codecapsules.co.za";
 
 const listEl = document.getElementById("shout-list");
 const formEl = document.getElementById("shout-form");

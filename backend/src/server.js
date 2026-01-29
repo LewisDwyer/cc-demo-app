@@ -12,7 +12,15 @@ const appName = process.env.APP_NAME || "Demo App";
 const allowAnon = String(process.env.ALLOW_ANON || "true").toLowerCase() === "true";
 
 app.use(express.json());
-app.use(express.static(path.join(__dirname, "../../frontend")));
+
+// Enable CORS for frontend
+app.use((req, res, next) => {
+  res.header("Access-Control-Allow-Origin", "*");
+  res.header("Access-Control-Allow-Headers", "Content-Type");
+  res.header("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+  if (req.method === "OPTIONS") return res.sendStatus(200);
+  next();
+});
 
 app.get("/health", (req, res) => {
   res.json({ ok: true, appName });
